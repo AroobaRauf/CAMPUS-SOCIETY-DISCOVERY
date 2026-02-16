@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SOCIOFIT</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #071B34;
+            --secondary-color: #ffd400;
+            --bg-color: #f4f6f8;
+            --navbar-height: 60px;
+            --sidebar-width: 260px;
+        }
+   
+        body {
+            margin: 0;
+            margin-bottom: auto;
+            font-family: black-montserrat;
+            background-color: var(--bg-color);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            height: var(--navbar-height);
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .sidebar-toggle {
+            cursor: pointer;
+            font-size: 1.6rem;
+            color: white;
+        }
+
+        /* SIDEBAR (OVERLAY FROM RIGHT) */
+        .sidebar {
+            position: fixed;
+            top: var(--navbar-height);
+            right: calc(-1 * var(--sidebar-width));
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--navbar-height));
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease;
+            z-index: 999;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+       
+        .profile-name {
+            font-weight: bold;
+        }
+
+        .sidebar-link {
+            text-decoration: none;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background-color: var(--secondary-color);
+            color: #002147;
+            font-weight: bold;
+        }
+
+      
+      
+        /* MAIN CONTENT */
+        .main-content {
+            margin-top: var(--navbar-height);
+        }
+
+        .dashboard-container {
+            padding: 10px ;
+        }
+
+        .dash-hero {
+            background-image: linear-gradient(
+                rgba(3, 39, 79, 0.5),
+                rgba(2, 18, 37, 0.5)
+            ),
+            url('https://via.placeholder.com/1200x600?text=University+Campus');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 60px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+        }
+
+        .btn-primary-dark {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: var(--secondary-color);
+            color: #002147;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .dash-card {
+            padding: 25px;
+            border-radius: 10px;
+              background: rgb(134, 145, 161)
+        }
+
+        .link-arrow {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 20px;
+            }
+
+            .dash-hero {
+                padding: 50px 25px;
+            }
+        }
+    </style>
+</head>
+
+   <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+      
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        <span style="font-weight:bold; color: antiquewhite; font-family: black-montserrat;">SOCIOFIT</span>
+    </div>
+
+    <div class="sidebar-toggle" id="sidebarToggle">
+        <i style="color: antiquewhite;" class="fa-solid fa-bars"></i>
+    </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+         <span class="profile-name">  Welcome, {{ username }}</span>
+    </div>
+
+    <a  style="font-family: black-montserrat; color: antiquewhite;" href="{{ url_for('societies') }}" class="sidebar-link active">
+        <i class="fa-solid fa-users"></i> View Societies
+    </a>
+
+    <a style="font-family: black-montserrat; color: antiquewhite;"href="{{ url_for('interest_form') }}" class="sidebar-link">
+        <i class="fa-solid fa-heart-pulse"></i> Take Fit Test
+    </a>
+
+    <a style="font-family: black-montserrat; color: antiquewhite;"href="{{ url_for('comparison') }}" class="sidebar-link">
+        <i class="fa-solid fa-chart-line"></i> Comparison
+    </a>
+
+    <a style="font-family: black-montserrat; color: antiquewhite;"href="{{ url_for('settings') }}" class="sidebar-link">
+        <i class="fa-solid fa-gear"></i> History & Settings
+    </a>
+
+    <a style="font-family: black-montserrat; color: antiquewhite;"href="{{ url_for('index') }}" class="sidebar-link logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+    <div class="container dashboard-container">
+        <div class="dash-hero">
+            <h1 style="color:antiquewhite;">Find Your Perfect Campus Society</h1>
+            <p style="color:antiquewhite;">A smart tool to analyze your interests and match you with the right student organizations.</p>
+           
+        </div>
+
+        <div style="margin-bottom: 20px;"class="dash-grid">
+            <div class="dash-card">
+                <h3 style="color:antiquewhite;">Centralized Platform</h3>
+                <p style="color:antiquewhite;">All societies listed in one place with clear goals.</p>
+                <a href="{{ url_for('societies') }}" class="link-arrow">View Societies →</a>
+            </div>
+
+            <div style="margin-bottom: 20px;"class="dash-card">
+                <h3 style="color:antiquewhite;">Compatibility Scoring</h3>
+                <p style="color:antiquewhite;">Rule-based logic to calculate best society match.</p>
+                <a href="{{ url_for('interest_form') }}" class="link-arrow">Start Scoring →</a>
+            </div>
+
+            <div style="margin-bottom: 20px;"class="dash-card">
+                <h3 style="color: antiquewhite;">Data Visualization</h3>
+                <p style="color: antiquewhite;">Compare societies visually using charts.</p>
+                <a href="{{ url_for('comparison') }}" class="link-arrow">View Comparisons →</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- JS -->
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+            sidebar.classList.remove('open');
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!---<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Recommendations - CSDFS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">CSDFS</div>
+    <div class="nav-links"><a href="/">Home</a></div>
+</nav>
+
+<div class="container">
+    <h1 class="page-title">Analysis Results</h1>
+
+    <div style="background:#e6f0ff; padding:20px; border-radius:10px;">
+        <h2>Top Match: {{ results[0].name }}</h2>
+        <p><strong>Score:</strong> {{ results[0].score }}%</p>
+        <p>{{ results[0].reason }}</p>
+    </div>
+
+    <h3>Other Matches</h3>
+    <ul>
+        {% for r in results[1:] %}
+        <li>{{ r.name }} – {{ r.score }}%</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/comparison" class="btn btn-primary">Compare Societies</a>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Recommendations - CSDFS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+ Navbar 
+<nav class="navbar">
+    <div class="logo">CSDFS</div>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('societies') }}">Societies</a>
+    </div>
+</nav>
+
+ Main Container 
+<div class="container">
+    <h1 class="page-title">Your Personalized Recommendation</h1>
+
+    {% if results and results|length > 0 %}
+
+     Top Match 
+    <div class="detail-card" style="margin-bottom: 30px;">
+        <div class="detail-header">
+            <h2>Top Match: {{ results[0].name }}</h2>
+            <p>{{ results[0].reason }}</p>
+        </div>
+
+        <div class="detail-body">
+            <p><strong>Match Score:</strong> {{ results[0].score }}%</p>
+        </div>
+    </div>
+
+    Other Matches 
+    <h3 class="detail-section-title">Other Suitable Societies</h3>
+
+    <div class="grid-container">
+        {% for r in results[1:] %}
+        <div class="card">
+            <div class="card-body">
+                <h3>{{ r.name }}</h3>
+                <p>Match Score: {{ r.score }}%</p>
+                <p>{{ r.reason }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+        <p>No recommendations available.</p>
+    {% endif %}
+
+    Actions 
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="{{ url_for('comparison') }}"-->
+
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Recommendations - SOCIOFIT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+ <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+
+<!-- NAVBAR -->
+<nav class="navbar" style="position:sticky; top:0; background-color: #071B34; z-index:1000;">
+   <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="CSDFS Logo">
+                <br><br>
+                <p style="font-weight: bold; color: antiquewhite; font-family: black-montserrat">SOCIOFIT</p>
+            </div>
+    <div class="nav-links">
+        <a style="color: antiquewhite; font-weight: bold; font-family: black-montserrat" href="{{ url_for('dashboard') }}">Home</a>
+        <a  style="color: antiquewhite; font-weight: bold; font-family: black-montserrat" href="{{ url_for('societies') }}">Societies</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+    <h1 style = "display:flex; justify-content:center;" class="page-title">Analysis Results</h1>
+
+    {% if results and results|length > 0 %}
+
+    <!-- TOP MATCH -->
+    <div  style = "color:grey;" class="detail-card" style="margin-bottom: 30px;">
+        <div class="detail-header">
+            <h2>Top Match: {{ results[0].name }}</h2>
+            <p>{{ results[0].reason }}</p>
+        </div>
+
+        <div   class="detail-body">
+            <p><strong>Match Score:</strong> {{ results[0].score }}%</p>
+        </div>
+    </div>
+
+    <!-- OTHER MATCHES -->
+    <h3  style = "color:antiquewhite;"class="detail-section-title">Other Suitable Societies</h3>
+
+    <div class="grid-container">
+        {% for r in results[1:] %}
+        <div class="card">
+            <div class="card-body">
+                <h3>{{ r.name }}</h3>
+                <p><strong>Score:</strong> {{ r.score }}%</p>
+                <p>{{ r.reason }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+        <p>No recommendations available.</p>
+    {% endif %}
+
+    <!-- ACTION BUTTON -->
+    <div style="margin-top: 40px; text-align: center;">
+        <a style = "color:antiquewhite" href="{{ url_for('comparison') }}" class="btn btn-primary">
+            Compare Societies
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Compare Societies - SOCIOFIT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* Modern Grid for multiple societies */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .comp-col {
+            background: grey;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 5px solid #002147;
+        }
+
+        .comp-col:hover {
+            transform: translateY(-5px);
+        }
+
+        .comp-col img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .comp-col h2 {
+            font-size: 1.4em;
+            color: #002147;
+            margin-bottom: 10px;
+        }
+
+        .comp-col p {
+            margin: 8px 0;
+            font-size: 0.95em;
+            color: #444;
+            text-align: left;
+            
+        }
+
+        .comp-col strong {
+            color: #002147;
+        }
+
+        .fee-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 12px;
+            background: #e6f0ff;
+            color: #002147;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+ <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+    <nav class="navbar" style="position:sticky; top:0; background-color: #071B34; z-index:1000;">
+        <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="CSDFS Logo">
+                <br><br>
+                <p style="font-weight: bold; color: antiquewhite; font-family: black-montserrat">SOCIOFIT</p>
+            </div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" style="font-weight: bold; color: antiquewhite; font-family: black-montserrat;"> Main page</a>
+            
+
+            <a href="{{ url_for('societies') }}" style="margin-left: 20px; font-weight: bold; color: antiquewhite; font-family: black-montserrat">All Societies</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Society Comparison</h1>
+        
+        <div class="comparison-grid">
+            <div class="comp-col">
+                <img src="{{ url_for('static', filename='/acm.uet.jpeg') }}" alt="ACM"> <h2>ACM</h2>
+                <hr>
+                <p><strong>Focus:</strong> Coding & Algorithms</p>
+                <p><strong>Time:</strong> High (5-7 hrs/wk)</p>
+                <p><strong>Skills:</strong> Logic, Development</p>
+                <span class="fee-tag">500 PKR</span>
+            </div>
+
+            <div class="comp-col">
+                <img src="{{ url_for('static', filename='/debating.uet.jpeg') }}" alt="Debating">
+                <h2>Debating</h2>
+                <hr>
+                <p><strong>Focus:</strong> Public Speaking</p>
+                <p><strong>Time:</strong> Med (3-4 hrs/wk)</p>
+                <p><strong>Skills:</strong> Diplomacy, Confidence</p>
+                <span class="fee-tag">300 PKR</span>
+            </div>
+
+            <div class="comp-col">
+                <img src="{{ url_for('static', filename='/media.uet.jpeg') }}" alt="Media">
+                <h2>Media & Arts</h2>
+                <hr>
+                <p><strong>Focus:</strong> Photography & Design</p>
+                <p><strong>Time:</strong> Med (4-5 hrs/wk)</p>
+                <p><strong>Skills:</strong> Editing, Creativity</p>
+                <span class="fee-tag">400 PKR</span>
+            </div>
+
+            <div class="comp-col">
+                <img src="{{ url_for('static', filename='/gdgoc.uet.jpeg') }}" alt="GDGOC">
+                <h2>GDGOC</h2>
+                <hr>
+                <p><strong>Focus:</strong> Tech Networking</p>
+                <p><strong>Time:</strong> Med (2-4 hrs/wk)</p>
+                <p><strong>Skills:</strong> Problem Solving, APIs</p>
+                <span class="fee-tag">Free</span>
+            </div>
+
+            <div class="comp-col">
+                <img src="{{ url_for('static', filename='/uet science society.jpeg') }}" alt="Science">
+                <h2>Science Society</h2>
+                <hr>
+                <p><strong>Focus:</strong> Research & Innovation</p>
+                <p><strong>Time:</strong> Low (2-3 hrs/wk)</p>
+                <p><strong>Skills:</strong> Community Building</p>
+                <span class="fee-tag">250 PKR</span>
+            </div>
+
+            <div class="comp-col">
+                <img src="{{ url_for('static', filename='/mech.uet.jpeg') }}" alt="Mechatronics">
+                <h2>Mechatronics</h2>
+                <hr>
+                <p><strong>Focus:</strong> Robotics & Electronics</p>
+                <p><strong>Time:</strong> High (6+ hrs/wk)</p>
+                <p><strong>Skills:</strong> Hardware, Teamwork</p>
+                <span class="fee-tag">450 PKR</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

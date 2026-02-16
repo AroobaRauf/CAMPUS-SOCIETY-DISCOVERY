@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOCIOFIT</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" style="position:sticky; top:0;  z-index:1000;">
+        <div class="nav-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="CSDFS Logo">
+                <br><br>
+                <p style="font-weight: bold ;font-family: black-montserrat ; color:antiquewhite">SOCIOFIT</p>
+            </div>
+        </div>
+
+        <div  class="nav-right">
+            <a style=" color: antiquewhite; font-weight: bold; font-family: black-montserrat;"href="{{ url_for('login') }}"  class="icon-link login-btn"><i class="fas fa-user-circle"></i> Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+   <header class="hero" style="
+    background-image: url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
+    <div class="hero-content" style="
+        color: white;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 40px;
+        border-radius: 10px;
+    ">
+        <h1>Campus Society Discovery & Fit Analyzer</h1>
+        <p>Analyze your interests and discover where you belong.</p>
+        <a href="{{ url_for('register') }}" class="cta-button">Getting Started</a>
+    </div>
+</header>
+
+    <!-- Slider -->
+    <div class="slider">
+         <h1 style="text-align: center; margin-top: 30px; margin-bottom: 30px;">Previous Events </h1>
+        <div class="slides">
+           
+            <img src="{{ url_for('static', filename='images/slide1.png') }}">
+            <img src="{{ url_for('static', filename='images/slide5.png') }}">
+            <img src="{{ url_for('static', filename='images/slide3.png') }}">
+            <img src="{{ url_for('static', filename='images/slide4.png') }}">
+            <img src="{{ url_for('static', filename='images/slide1.png') }}">
+            <img src="{{ url_for('static', filename='images/slide5.png') }}">
+            <img src="{{ url_for('static', filename='images/slide3.png') }}">
+            <img src="{{ url_for('static', filename='images/slide4.png') }}"><!-- repeat first image for looping -->
+        </div>
+    </div>
+
+    <!-- Society Events Section -->
+    <section class="events-section">
+        <h1 style="text-align: center; margin-top: 60px; margin-bottom: 30px;">
+    Upcoming Society Events
+        </h1>
+
+
+        <div class="events-container">
+            <div class="event-card"  onclick="openModal('modal1')">
+                <img src="{{ url_for('static', filename='event2.png') }}" alt="Coding Event" style >
+                <div class="card-overlay">
+                    <h3>STEM 2025</h3>
+                    <p>Click for details</p>
+                </div>
+            </div>
+
+            <div class="event-card" onclick="openModal('modal2')">
+                <img src="{{ url_for('static', filename='event1.png') }}" alt="Robotics Event">
+                <div class="card-overlay">
+                    <h3>ROBOCOM'25</h3>
+                    <p>Click for details</p>
+                </div>
+            </div>
+
+            <div class="event-card" onclick="openModal('modal3')">
+                <img src="{{ url_for('static', filename='event3.png') }}" alt="Debate Event">
+                <div class="card-overlay">
+                    <h3>PHOTOMONTAGE 2025</h3>
+                    <p>Click for details</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+            <h2>STEM 2026</h2>
+            <img src="{{ url_for('static', filename='event2.png') }}" alt="Coding Detail" >
+            <p><strong>Society:</strong> Computer Science Society</p>
+            <p><strong>Date:</strong> Feb 18th, 2026</p>
+            <p>Join us for a 24-hour hackathon designed to test your Python and web development skills and also displays your FYP's and showcasing your talent.</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+            <h2>ROBOCOM'26</h2>
+            <img src="{{ url_for('static', filename='event1.png') }}" alt="Robotics Detail">
+            <p><strong>Society:</strong> Mechatronics Club</p>
+            <p><strong>Date:</strong> Jan 12th, 2026</p>
+            <p>Showcase your Arduino projects and battle bots in the main auditorium.</p>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal3')">&times;</span>
+            <h2>PHOTOMONTAGE 2025</h2>
+            <img src="{{ url_for('static', filename='event3.png') }}" alt="Debate Detail">
+            <p><strong>Society:</strong> Media & Arts Society</p>
+            <p><strong>Date:</strong> Dec 5th, 2025</p>
+            <p>A parliamentary style debate competition opening doors for national selection.</p>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

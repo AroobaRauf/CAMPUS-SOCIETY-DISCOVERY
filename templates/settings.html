@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History - SOCIOFIT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+ <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+
+<nav class="navbar" style="position:sticky; top:0; background-color: #071B34; z-index:1000;">
+   <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        <span style="font-weight:bold; color: antiquewhite; font-family: black-montserrat;">SOCIOFIT</span>
+    </div>
+
+    <div class="nav-links">
+        <a style="font-weight:bold; color: antiquewhite; font-family: black-montserrat;" href="/">Home</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="page-title">Recommendation History</h1>
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Top Recommendation</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.date }}</td>
+                <td>{{ h.society }}</td>
+                <td>{{ h.score }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

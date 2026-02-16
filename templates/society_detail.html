@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ society.name }}-SOCIOFIT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+ <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+
+<nav class="navbar" style="position:sticky; top:0; background-color: #071B34; z-index:1000;">
+    <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="CSDFS Logo">
+                <br><br>
+                <p style="font-weight: bold; color: antiquewhite; font-family: black-montserrat">SOCIOFIT</p>
+            </div>
+    <div class="nav-links">
+        <a style="font-weight: bold; color: antiquewhite; font-family: black-montserrat;"href="{{ url_for('societies') }}">Back to List</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="detail-card">
+
+        <div class="detail-header">
+            <h1>{{ society.name }}</h1>
+            <p>{{ society.tagline }}</p>
+        </div>
+
+        <div class="detail-body">
+
+            <h3 class="detail-section-title">About</h3>
+            <p class="detail-text">{{ society.about }}</p>
+
+            <h3 class="detail-section-title">Expected Skills</h3>
+            <div class="skills-container">
+                {% for skill in society.skills %}
+                <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="action-area">
+                <button class="btn btn-apply">Apply to Join</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

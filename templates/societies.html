@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>All Societies - SOCIOFIT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+ <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+    <nav class="navbar" style="position:sticky; top:0; background-color: #071B34; z-index:1000;">
+         <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="CSDFS Logo">
+                <br><br>
+                <p style="font-weight: bold; color: antiquewhite; font-family: black-montserrat">SOCIOFIT</p>
+            </div></div>
+        <div class="nav-links">
+            <a  style="font-weight: bold; color: antiquewhite; font-family: black-montserrat;"href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1  style="margin-bottom: 20px;" page-title">Explore Campus Societies</h1>
+
+        <div class="grid-container">
+
+            {% for society in societies %}
+            <div class="card" >
+                <img src="{{ url_for('static', filename=society.image) }}" alt="{{ society.name }}">
+                <div class="card-body">
+                    <h3>{{ society.name }}</h3>
+                    <p>Focus: {{ society.focus }}</p>
+                    <br>
+                    <a href="{{ url_for('society_detail', sid=society.id) }}" class="btn btn-primary">
+    View Details
+</a>
+
+
+                    
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='societies_data.js') }}"></script>
+</body>
+</html>
+
+

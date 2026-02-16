@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Interest Analyzer - SOCIOFIT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+ <body style="
+    margin: 0;
+    font-family: black-montserrat;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,39,79,0.65), rgba(3,39,79,0.65)),
+        url('/static/backgroundweb.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+">
+    <nav class="navbar" style="position:sticky; top:0; background-color: #071B34; z-index:1000;">
+        <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="CSDFS Logo">
+                <br><br>
+                <p style="font-weight: bold; color: antiquewhite;font-family: black-montserrat">SOCIOFIT</p></div>
+        <div class="nav-links"><a style="color: antiquewhite;font-weight: bold; font-family: black-montserrat" href="{{ url_for('societies') }}">Societies</a></div>
+    </nav>
+
+    <div  class="container">
+        <div  style="background-color: grey;"class="form-box" style="max-width: 100%;">
+            <h1 class="page-title">Discover Your Fit</h1>
+            <p style="margin-bottom: 20px;">Answer these questions to get a personalized recommendation.</p>
+
+            <form id="interestForm" method="POST" action="{{ url_for('recommendation') }}">
+    <!-- GOAL -->
+     <div  class="form-group">
+        <label>1. What is your primary goal?</label>
+        <select name="goal" style="color: rgb(105, 102, 102);" class="form-control" required>
+            <option style="color: rgb(105, 102, 102);"value="" disabled selected>Select your goal</option>
+            <option style="color: rgb(105, 102, 102);"value="tech">Skill Development (Coding, Robotics)</option>
+            <option style="color: rgb(105, 102, 102);"value="speaking">Public Speaking & Confidence</option>
+            <option style="color: rgb(105, 102, 102);"value="networking">Networking & Socializing</option>
+            <option style="color: rgb(105, 102, 102);"value="arts">Arts & Creativity</option>
+        </select>
+    </div>
+
+    <!-- TIME -->
+    <div class="form-group">
+        <label>2. Weekly time commitment?</label>
+        <label><input type="radio" name="time" value="low" required> 1–2 Hours</label>
+        <label><input type="radio" name="time" value="med"> 3–5 Hours</label>
+        <label><input type="radio" name="time" value="high"> 6+ Hours</label>
+    </div>
+
+    <!-- INTERESTS -->
+    <div class="form-group">
+        <label>3. Select your interests</label>
+        <label><input type="checkbox" name="interests" value="programming"> Programming</label>
+        <label><input type="checkbox" name="interests" value="design"> Graphic Design</label>
+        <label><input type="checkbox" name="interests" value="writing"> Writing</label>
+        <label><input type="checkbox" name="interests" value="events"> Event Management</label>
+    </div>
+    
+    <button type="submit" class="btn btn-secondary">Analyze & Recommend</button>
+     </form>
+
+        </div>
+    </div>
+
+   <!---- <script>
+        document.getElementById('interestForm').addEventListener('submit', function(e) {
+            // Get all checkboxes with the class 'interest-check'
+            const checkboxes = document.querySelectorAll('.interest-check');
+            const errorMsg = document.getElementById('checkbox-error');
+            
+            // Check if at least one is checked
+            let isOneChecked = false;
+            checkboxes.forEach(box => {
+                if (box.checked) isOneChecked = true;
+            });
+
+            if (!isOneChecked) {
+                e.preventDefault(); // Stop form from submitting
+                errorMsg.style.display = 'block'; // Show error message
+                alert("Please select at least one interest before proceeding!");
+            } else {
+                errorMsg.style.display = 'none';
+            }
+        });
+    </script>--->
+</body>
+</html>
